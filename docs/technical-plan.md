@@ -76,7 +76,7 @@ z = distance * cos(phi)
 
 ### Exportacion
 
-- OBJ: generar un archivo con una linea `v x y z` por punto.
+- OBJ: generar marcadores pequenos con vertices y caras triangulares para que la nube sea visible en visores OBJ comunes.
 - CSV: generar encabezado `distance,theta,phi,x,y,z`.
 - Descargar archivos desde el navegador con `Blob` y URL temporal.
 - No generar STL en el MVP.

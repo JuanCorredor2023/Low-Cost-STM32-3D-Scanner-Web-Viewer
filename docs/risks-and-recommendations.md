@@ -144,12 +144,15 @@ STL implica malla, normales, triangulacion y limpieza. Implementarlo antes de va
 El OBJ del MVP debe ser:
 
 ```text
-v x y z
-v x y z
-v x y z
+# 3D Scanner MVP point cloud
+v x y z+size
+v x y z-size
+v x+size y z
+f 1 3 5
 ```
 
-Sin caras.
+Las caras son solo marcadores visuales por punto, no una superficie reconstruida.
+Esto evita que los visores OBJ muestren un archivo aparentemente vacio.
 
 ### Guardar errores de forma acotada
 

@@ -67,7 +67,7 @@
 
 ## Fase 6: exportacion
 
-- [ ] Exportar OBJ con vertices `v x y z`.
+- [ ] Exportar OBJ visual con marcadores pequenos por punto.
 - [ ] Exportar CSV con encabezado `distance,theta,phi,x,y,z`.
 - [ ] Crear nombres de archivo con timestamp.
 - [ ] Deshabilitar exportacion sin puntos.
@@ -127,7 +127,7 @@ src/
 - [ ] El punto completo conserva `distance`, `theta`, `phi`, `x`, `y`, `z`.
 - [ ] El visor usa `BufferGeometry`.
 - [ ] La camara permite rotar, mover y hacer zoom.
-- [ ] `Exportar OBJ` genera solo lineas `v x y z`.
+- [ ] `Exportar OBJ` genera marcadores visibles sin reconstruir una superficie.
 - [ ] `Exportar CSV` genera encabezado y datos completos.
 - [ ] `Limpiar` borra puntos y estadisticas derivadas.
 - [ ] La UI muestra estado de conexion.

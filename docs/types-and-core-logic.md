@@ -262,7 +262,7 @@ import type { ScanPoint } from "../types/scanner";
 
 export function exportPointsToOBJ(points: ScanPoint[]): string {
   return points
-    .map((point) => `v ${point.x} ${point.y} ${point.z}`)
+    .flatMap((point, index) => createSmallMarker(point, index))
     .join("\n");
 }
 ```

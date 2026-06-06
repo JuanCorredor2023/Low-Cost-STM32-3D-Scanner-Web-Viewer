@@ -95,7 +95,7 @@ El MVP se considera terminado cuando:
 - Muestra una nube de puntos 3D.
 - Permite rotar, mover y hacer zoom en la camara.
 - Muestra al menos 10,000 puntos sin congelarse en un equipo de desarrollo razonable.
-- Exporta un archivo OBJ valido con vertices `v x y z`.
+- Exporta un archivo OBJ valido y visible como nube de puntos con marcadores pequenos.
 - Exporta un CSV valido con columnas `distance,theta,phi,x,y,z`.
 - Permite limpiar la nube y reiniciar una captura.
 - Incluye un modo simulado para probar sin STM32.

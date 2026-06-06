@@ -97,21 +97,44 @@ Recomendaciones:
 
 ## Exportacion OBJ
 
-El MVP exporta solo vertices. No genera caras.
+El MVP exporta una nube de puntos OBJ visible en visores comunes. Para evitar
+que el archivo se vea vacio, cada punto se representa como un marcador
+octaedrico pequeno con caras triangulares.
+
+Esto no es reconstruccion de malla del objeto escaneado. Las caras solo hacen
+visible cada muestra puntual.
 
 Formato:
 
 ```text
-v x y z
-v x y z
-v x y z
+# 3D Scanner MVP point cloud
+v x y z+size
+v x y z-size
+v x+size y z
+v x-size y z
+v x y+size z
+v x y-size z
+f 1 3 5
+f 1 5 4
 ```
 
 Ejemplo:
 
 ```text
-v 32.404 32.404 125.932
-v 41.232 39.000 118.442
+# 3D Scanner MVP point cloud
+# OBJ visual export: each scan point is a small octahedron marker.
+# This is not a reconstructed surface mesh.
+# points 1
+o scan_point_markers
+s off
+v 32.404 32.404 126.932
+v 32.404 32.404 124.932
+v 33.404 32.404 125.932
+v 31.404 32.404 125.932
+v 32.404 33.404 125.932
+v 32.404 31.404 125.932
+f 1 3 5
+f 1 5 4
 ```
 
 Funcion sugerida:
@@ -119,10 +142,14 @@ Funcion sugerida:
 ```ts
 export function exportPointsToOBJ(points: ScanPoint[]): string {
   return points
-    .map((point) => `v ${point.x} ${point.y} ${point.z}`)
+    .flatMap((point, index) => createSmallMarker(point, index))
     .join("\n");
 }
 ```
+
+Este formato aumenta el tamano del archivo porque cada punto se convierte en un
+marcador con 6 vertices y 8 caras. Es una concesion practica para inspeccion
+visual; no reemplaza PLY/XYZ ni una reconstruccion de superficie futura.
 
 Nombre de archivo sugerido:
 
@@ -156,7 +183,16 @@ export function exportPointsToCSV(points: ScanPoint[]): string {
 
 ## Descarga en navegador
 
-Pseudocodigo:
+Para evitar archivos temporales dificiles de ubicar en navegadores de prueba,
+la app intenta usar `showSaveFilePicker` cuando el navegador lo soporta. Esto
+abre un dialogo de guardado con el nombre `scan-YYYY-MM-DD-HHMMSS.obj` o
+`scan-YYYY-MM-DD-HHMMSS.csv`, para que el usuario pueda elegir `Downloads`.
+
+Si el navegador no soporta `showSaveFilePicker`, se usa la descarga normal con
+`anchor.download`; en navegadores reales esta descarga va a la carpeta definida
+en la configuracion del navegador, normalmente `Downloads`.
+
+Pseudocodigo fallback:
 
 ```ts
 export function downloadTextFile(
